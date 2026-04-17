@@ -1,0 +1,21 @@
+{
+  "name": "Sunrise Academy Portal",
+  "short_name": "Sunrise Academy",
+  "description": "School Management Portal — Sunrise Academy, Nairobi",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#185FA5",
+  "orientation": "portrait-primary",
+  "icons": [
+    { "src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ],
+  "categories": ["education", "productivity"],
+  "lang": "en",
+  "screenshots": [],
+  "shortcuts": [
+    { "name": "Dashboard", "url": "/index.html", "description": "Go to dashboard" },
+    { "name": "Grades",    "url": "/index.html#grades", "description": "View grades" }
+  ]
+}

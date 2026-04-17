@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="theme-color" content="#1a7a3c"/>
+  <meta name="description" content="Sunrise Academy School Management Portal — Nairobi, Kenya"/>
+  <meta name="apple-mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-title" content="Sunrise Academy"/>
+  <link rel="manifest" href="manifest.json"/>
+  <title>Sunrise Academy Portal</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Sora:wght@600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/main.css"/>
+</head>
+<body>
+
+<!-- ══ LOGIN SCREEN ═══════════════════════════════════════════════════ -->
+<div id="login-screen">
+
+  <!-- Left: Branding panel -->
+  <div class="login-left">
+    <div class="login-left-content">
+      <div class="login-school-logo">
+        <svg viewBox="0 0 24 24"><path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3zM5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82z"/></svg>
+      </div>
+      <h1>Sunrise<br/>Academy</h1>
+      <p>A modern, AI-powered school management portal for students, parents, teachers and administrators. Kenya's curriculum — all in one place.</p>
+      <div class="login-stats">
+        <div class="login-stat"><div class="stat-val">80</div><div class="stat-lbl">Students</div></div>
+        <div class="login-stat"><div class="stat-val">35</div><div class="stat-lbl">Teachers</div></div>
+        <div class="login-stat"><div class="stat-val">17</div><div class="stat-lbl">Subjects</div></div>
+        <div class="login-stat"><div class="stat-val">8</div><div class="stat-lbl">Classes</div></div>
+      </div>
+    </div>
+    <div class="login-left-footer">
+      © 2026 Sunrise Academy, Nairobi, Kenya &nbsp;·&nbsp; Powered by AI
+    </div>
+  </div>
+
+  <!-- Right: Forms -->
+  <div class="login-right">
+    <div class="uni-bar">
+      <div class="uni-logo-placeholder">
+        <svg viewBox="0 0 24 24"><path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3zM5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82z"/></svg>
+      </div>
+      <div class="uni-bar-text">
+        <h2>Sunrise Academy</h2>
+        <p>Student Information System &middot; Nairobi, Kenya</p>
+      </div>
+    </div>
+
+    <div id="form-signin">
+      <h2>Welcome back &#x1F44B;</h2>
+      <p class="sub">Sign in to your portal</p>
+      <div class="role-pills">
+        <div class="role-pill active" onclick="setRole('student',this)">&#x1F393; Student</div>
+        <div class="role-pill" onclick="setRole('parent',this)">&#x1F46A; Parent</div>
+        <div class="role-pill" onclick="setRole('teacher',this)">&#x270F;&#xFE0F; Teacher</div>
+        <div class="role-pill" onclick="setRole('admin',this)">&#x1F6E1;&#xFE0F; Admin</div>
+      </div>
+      <div class="form-group">
+        <label id="lbl-userid">Student ID</label>
+        <input type="text" id="login-user" placeholder="e.g. SA/001" autocomplete="username"/>
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <div class="pw-wrap">
+          <input type="password" id="login-pass" placeholder="Enter your password"
+            autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin()"/>
+          <span class="pw-eye" onclick="toggleField('login-pass')">&#x1F441;</span>
+        </div>
+      </div>
+      <div class="remember-row">
+        <label><input type="checkbox" id="rememberMe" checked/> Remember me</label>
+        <span class="link-blue" onclick="showForgot()">Forgot password?</span>
+      </div>
+      <div class="login-error" id="login-error"></div>
+      <button class="login-btn" onclick="doLogin()" id="btn-login">Sign In &#x2192;</button>
+      <div class="login-hint" style="margin-top:16px;font-size:12px;color:#94a3b8;text-align:center;">
+        Contact your school administrator to get your credentials
+      </div>
+    </div>
+
+    <div id="form-forgot" style="display:none;">
+      <h2>Reset password</h2>
+      <p class="sub">Enter your student ID or email and we'll send reset instructions.</p>
+      <div class="form-group">
+        <label>Student ID or email</label>
+        <input type="text" id="forgot-email" placeholder="your@email.com or SA/001"/>
+      </div>
+      <div class="login-error-box" id="forgot-error"></div>
+      <div class="login-success" id="forgot-success" style="display:none;"></div>
+      <button class="login-btn" onclick="doForgotPassword()">Send reset link</button>
+      <div class="login-footer-text" style="margin-top:14px;">
+        <span class="link-blue" onclick="showSignin()">&#x2190; Back to sign in</span>
+      </div>
+    </div>
+
+    <div id="form-2fa" style="display:none;">
+      <h2>Verify it's you &#x1F510;</h2>
+      <p class="sub">Enter the 6-digit code sent to your phone.</p>
+      <div class="otp-inputs">
+        <input class="otp-digit" id="otp0" maxlength="1" oninput="otpInput(0)" onkeydown="otpKey(event,0)"/>
+        <input class="otp-digit" id="otp1" maxlength="1" oninput="otpInput(1)" onkeydown="otpKey(event,1)"/>
+        <input class="otp-digit" id="otp2" maxlength="1" oninput="otpInput(2)" onkeydown="otpKey(event,2)"/>
+        <input class="otp-digit" id="otp3" maxlength="1" oninput="otpInput(3)" onkeydown="otpKey(event,3)"/>
+        <input class="otp-digit" id="otp4" maxlength="1" oninput="otpInput(4)" onkeydown="otpKey(event,4)"/>
+        <input class="otp-digit" id="otp5" maxlength="1" oninput="otpInput(5)" onkeydown="otpKey(event,5)"/>
+      </div>
+      <div class="login-error-box" id="otp-error"></div>
+      <div class="login-success" id="2fa-demo-notice" style="display:none;font-size:12px;"></div>
+      <button class="login-btn" onclick="verify2FALogin()">Verify &amp; continue</button>
+      <div class="login-footer-text" style="margin-top:14px;">
+        Didn't receive it? <span class="link-blue" onclick="show2FAResend()">Resend code</span>
+        &nbsp;&middot;&nbsp; <span class="link-blue" onclick="showSignin()">Cancel</span>
+      </div>
+    </div>
+
+    <div id="form-signup" style="display:none;">
+      <h2>Create account</h2>
+      <p class="sub">New accounts are created by the school administrator.</p>
+      <div class="form-group"><label>Full name *</label><input type="text" id="su-name" placeholder="Surname, Firstname"/></div>
+      <div class="form-group"><label>Email *</label><input type="email" id="su-email" placeholder="your@email.com"/></div>
+      <div class="form-group"><label>Phone</label><input type="tel" id="su-phone" placeholder="07XX XXX XXX"/></div>
+      <div class="form-group"><label>Password *</label>
+        <div class="pw-wrap">
+          <input type="password" id="su-pass" placeholder="Min 6 characters"/>
+          <span class="pw-eye" onclick="toggleField('su-pass')">&#x1F441;</span>
+        </div>
+      </div>
+      <div class="form-group"><label>Confirm password *</label><input type="password" id="su-pass2" placeholder="Repeat password"/></div>
+      <div class="login-error-box" id="su-error"></div>
+      <button class="login-btn" onclick="doSignUp()">Submit request</button>
+      <div class="login-footer-text" style="margin-top:12px;">
+        Already have an account? <span class="link-blue" onclick="showSignin()">Sign in</span>
+      </div>
+      <div id="signup-success">
+        <div style="font-size:36px;margin-bottom:12px;">&#x1F389;</div>
+        <div style="font-size:18px;font-weight:700;color:var(--green);margin-bottom:8px;">Request submitted!</div>
+        <div style="font-size:13px;color:var(--muted);margin-bottom:16px;">Your ID: <strong id="su-created-id" style="font-family:monospace;"></strong></div>
+        <button class="login-btn" onclick="showSignin()" style="max-width:200px;margin:0 auto;display:block;">Sign in</button>
+      </div>
+    </div>
+
+  </div><!-- /login-right -->
+</div><!-- /login-screen -->
+
+<!-- ══ APP ═══════════════════════════════════════════════════════════ -->
+<div id="app" style="display:none;">
+  <div class="topbar">
+    <div class="brand">
+      <div class="brand-icon"><svg viewBox="0 0 24 24"><path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3zM5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82z"/></svg></div>
+      <span class="topbar-uni-name" id="topbar-uni">Sunrise Academy</span>
+    </div>
+    <div class="topbar-right">
+      <div style="position:relative;" id="notif-wrapper">
+        <div class="notif-btn" onclick="toggleNotifPanel()" id="notif-btn" style="position:relative;">
+          🔔<div class="notif-dot" id="notif-dot" style="display:none;"></div>
+        </div>
+        <div id="notif-panel" style="display:none;position:absolute;right:0;top:44px;width:360px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);box-shadow:0 12px 40px rgba(0,0,0,0.18);z-index:999;overflow:hidden;">
+          <div style="padding:14px 16px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;">
+            <div style="font-size:14px;font-weight:600;">Notifications</div>
+            <div style="display:flex;gap:8px;">
+              <button class="btn btn-sm" style="font-size:11px;padding:3px 8px;" onclick="markAllRead()">Mark all read</button>
+              <button style="background:none;border:none;cursor:pointer;color:var(--muted);font-size:18px;line-height:1;" onclick="toggleNotifPanel()">×</button>
+            </div>
+          </div>
+          <div id="notif-list" style="max-height:400px;overflow-y:auto;"></div>
+          <div style="padding:10px 16px;border-top:1px solid var(--border);display:flex;gap:8px;">
+            <button class="btn btn-sm btn-primary" style="flex:1;" onclick="toggleNotifPanel();loadView('s-ann')">📢 Announcements</button>
+            <button class="btn btn-sm" style="flex:1;" onclick="toggleNotifPanel();loadView('a-sms')">📱 SMS log</button>
+          </div>
+        </div>
+      </div>
+      <div class="user-chip" onclick="loadView('profile')">
+        <div class="avatar" id="top-avatar-img" style="overflow:hidden;padding:0;width:28px;height:28px;border-radius:50%;"></div>
+        <span id="top-name">—</span>
+      </div>
+      <span class="logout-btn" onclick="doLogout()">Sign out</span>
+    </div>
+  </div>
+  <div class="role-tabs-bar" id="role-tabs-bar" style="display:none">
+    <div class="rtab active" onclick="switchRole2('student',this)">Student</div>
+    <div class="rtab" onclick="switchRole2('parent',this)">Parent</div>
+    <div class="rtab" onclick="switchRole2('teacher',this)">Teacher</div>
+    <div class="rtab" onclick="switchRole2('admin',this)">Admin</div>
+  </div>
+  <div class="body-layout">
+    <div class="sidebar" id="sidebar"></div>
+    <div class="content" id="content"></div>
+  </div>
+</div>
+
+<!-- ══ MODAL ══════════════════════════════════════════════════════════ -->
+<div id="modal-overlay" onclick="if(event.target===this)closeModal()" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:1000;align-items:center;justify-content:center;">
+  <div style="background:var(--surface);border-radius:var(--radius-lg);padding:28px;width:580px;max-width:95vw;max-height:90vh;overflow-y:auto;position:relative;box-shadow:0 24px 64px rgba(0,0,0,0.25);">
+    <button onclick="closeModal()" style="position:absolute;top:14px;right:16px;background:none;border:none;font-size:22px;cursor:pointer;color:var(--muted);line-height:1;">×</button>
+    <div id="modal-body"></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="firebase/firebase.js"></script>
+<script src="mpesa/mpesa.js"></script>
+<script src="sms/sms.js"></script>
+<script src="js/data.js"></script>
+<script src="js/modules/ai.js"></script>
+<script src="js/modules/lms.js"></script>
+<script src="js/modules/security.js"></script>
+<script src="js/modules/analytics.js"></script>
+<script src="js/modules/library.js"></script>
+<script src="js/modules/fees.js"></script>
+<script src="js/modules/messaging.js"></script>
+<script src="js/views.js"></script>
+<script src="js/views2.js"></script>
+<script src="js/modules/rbac.js"></script>
+<script src="js/modules/curriculum.js"></script>
+<script src="js/views3.js"></script>
+<script src="js/views_full.js"></script>
+<script src="js/app.js"></script>
+<script>
+// ── OTP input helpers ───────────────────────────────────────────────
+function otpInput(idx) {
+  const el = document.getElementById('otp'+idx);
+  if (!el) return;
+  // Accept only digits
+  el.value = el.value.replace(/\D/g,'');
+  if (el.value && idx < 5) document.getElementById('otp'+(idx+1))?.focus();
+}
+function otpKey(e, idx) {
+  if (e.key==='Backspace'&&!document.getElementById('otp'+idx).value&&idx>0) {
+    document.getElementById('otp'+(idx-1))?.focus();
+  }
+  if (e.key==='Enter') verify2FALogin();
+}
+function getOTPValue() {
+  return [0,1,2,3,4,5].map(i=>document.getElementById('otp'+i)?.value||'').join('');
+}
+function clearOTP() { [0,1,2,3,4,5].forEach(i=>{ const el=document.getElementById('otp'+i); if(el)el.value=''; }); }
+
+// ── Additional login UI helpers ─────────────────────────────────────
+function showSignUp() {
+  document.getElementById('form-signin').style.display='none';
+  document.getElementById('form-forgot').style.display='none';
+  document.getElementById('form-2fa').style.display='none';
+  document.getElementById('form-signup').style.display='block';
+  document.getElementById('signup-success').style.display='none';
+}
+function show2FAResend() {
+  if (window._pendingUser) {
+    Security.sendOTP(window._pendingUser.id, window._pendingUser.phone||'0700000000').then(res=>{
+      const notice=document.getElementById('2fa-demo-notice');
+      if(notice&&res.demo){notice.style.display='block';notice.textContent='[Demo] Your OTP is: '+res.otp+' (shown here because SMS is in demo mode)';}
+    });
+    toast('OTP resent');
+  }
+}
+function toggleField(id) {
+  const el=document.getElementById(id);
+  if(el) el.type=el.type==='password'?'text':'password';
+}
+
+// Register Service Worker (PWA)
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js').catch(()=>{});
+  });
+}
+</script>
+</body>
+</html>
